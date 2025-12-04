@@ -1,0 +1,76 @@
+services:
+  backend:
+    build: .
+    image: idp-service-backend:latest
+    restart: always
+    ports:
+      - "3000:3000"
+    depends_on:
+      - db
+      # - logstash
+    env_file:
+      - .env
+    networks:
+      - idp-network
+    command: npm run start:dev
+
+  db:
+    image: postgres:14.12
+    container_name: idp-service-postgres
+    restart: always
+    ports:
+      - "5432:5432"
+    env_file:
+      - .env
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - idp-network
+
+  # elasticsearch:
+  #   image: docker.elastic.co/elasticsearch/elasticsearch:8.15.0
+  #   container_name: elasticsearch
+  #   env_file:
+  #     - .env
+  #   ports:
+  #     - "9200:9200"
+  #   volumes:
+  #     - esdata:/usr/share/elasticsearch/data
+  #   networks:
+  #     - idp-network
+
+  # kibana:
+  #   image: docker.elastic.co/kibana/kibana:8.15.0
+  #   container_name: kibana
+  #   env_file:
+  #     - .env
+  #   depends_on:
+  #     - elasticsearch
+  #   ports:
+  #     - "5601:5601"
+  #   networks:
+  #     - idp-network
+
+  # logstash:
+  #   image: docker.elastic.co/logstash/logstash:8.15.0
+  #   container_name: logstash
+  #   env_file:
+  #     - .env
+  #   ports:
+  #     - "5000:5000"   # вход для TCP JSON
+  #     - "9600:9600"   # Logstash API (monitor)
+  #   volumes:
+  #     - ./logstash/pipeline:/usr/share/logstash/pipeline:ro
+  #     - ./logstash/config/pipelines.yml:/usr/share/logstash/config/pipelines.yml:ro
+  #   depends_on:
+  #     - elasticsearch
+  #   networks:
+  #     - idp-network
+
+networks:
+  idp-network:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  esdata:

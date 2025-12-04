@@ -1,0 +1,39 @@
+{
+  "compilerOptions": {
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "resolvePackageJsonExports": true,
+    "esModuleInterop": true,
+    "isolatedModules": true,
+    "declaration": true,
+    "removeComments": true,
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "allowSyntheticDefaultImports": true,
+    "target": "ES2023",
+    "sourceMap": true,
+    "outDir": "./dist",
+    "baseUrl": "./",
+    "incremental": true,
+    "skipLibCheck": true,
+    "strictNullChecks": true,
+    "forceConsistentCasingInFileNames": true,
+    "noImplicitAny": false,
+    "strictBindCallApply": false,
+    "noFallthroughCasesInSwitch": false,
+    "paths": {
+      "@config/*": ["./src/config/*"],
+      "@entities/*": ["./src/database/entities/*"],
+      "@database/*": ["./src/database/*"],
+      "@shared/*": ["./src/shared/*"],
+      "@swagger/*": ["./src/swagger/*"],
+      "@auth/*": ["./src/modules/auth/*"],
+      "@jwt/*": ["./src/modules/jwt/*"],
+      "@oauth-clients/*": ["src/modules/oauth-clients/*"],
+      "@roles/*": ["./src/modules/roles/*"],
+      "@scopes/*": ["./src/modules/scopes/*"],
+      "@tokens/*": ["./src/modules/tokens/*"],
+      "@users/*": ["./src/modules/users/*"]
+    }
+  }
+}
